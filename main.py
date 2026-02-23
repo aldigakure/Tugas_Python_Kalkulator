@@ -1,17 +1,18 @@
+
 import os
 from datetime import datetime
 
+# import modul-modul kalkulator
 from kalkulator_aritmatika import kalkulator_aritmatika
 from kalkulator_suhu import kalkulator_suhu
 from kalkulator_bilangan import kalkulator_bilangan
 from kalkulator_ip import kalkulator_ip
 
-# daftar riwayat perhitungan (maksimal 10 entri)
-riwayat = []
+riwayat = []  # nyimpen riwayat, max 10
 
 
 def bersihkan_layar():
-    os.system('cls' if os.name == 'nt' else 'clear')
+    os.system('cls' if os.name == 'nt' else 'clear')  # biar layar ga penuh bro
 
 
 def tekan_enter():
@@ -39,10 +40,11 @@ def tampilkan_riwayat():
         print("Belum ada riwayat perhitungan.")
         return
 
+    # tampilin format tabel biar rapi
     print(f"\n{'No':<4} {'Waktu':<20} {'Kategori':<14} {'Operasi':<20} {'Detail'}")
     print("-" * 90)
 
-    for i, r in enumerate(reversed(riwayat), 1):
+    for i, r in enumerate(reversed(riwayat), 1):  # urutannya dibalik, yg terbaru duluan
         print(f"{i:<4} {r['waktu']:<20} {r['kategori']:<14} {r['operasi']:<20} {r['detail']}")
 
 
@@ -51,6 +53,7 @@ def export_ke_file():
         print("\nBelum ada riwayat untuk di-export!")
         return
 
+    # nama file pake timestamp biar ga nabrak file lama
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     nama_file = f"riwayat_kalkulator_{timestamp}.txt"
     direktori = os.path.dirname(os.path.abspath(__file__))
@@ -77,6 +80,7 @@ def export_ke_file():
 
 
 def main():
+    # loop utama program
     while True:
         bersihkan_layar()
         tampilkan_menu_utama()
@@ -106,5 +110,6 @@ def main():
             tekan_enter()
 
 
+# jalanin program
 if __name__ == "__main__":
     main()

@@ -1,3 +1,5 @@
+
+
 from datetime import datetime
 
 
@@ -17,7 +19,7 @@ def tambah_riwayat(riwayat, kategori, operasi, detail):
         riwayat.pop(0)
 
 
-# === VALIDASI INPUT ===
+# cek input valid atau engga
 
 def validasi_biner(nilai_str):
     return all(c in '01' for c in nilai_str)
@@ -29,10 +31,10 @@ def validasi_heksadesimal(nilai_str):
     return all(c in '0123456789ABCDEFabcdef' for c in nilai_str)
 
 
-# === KONVERSI BASIS (ALGORITMA MANUAL) ===
+# konversi basis bilangan pake cara manual
 
 def desimal_ke_basis(desimal, basis):
-    # algoritma pembagian beruntun: bagi terus sampai 0, baca sisa dari bawah
+    # cara manual: bagi terus sampe 0, sisa nya dibaca dari bawah
     digit_map = '0123456789ABCDEF'
 
     if desimal == 0:
@@ -50,13 +52,13 @@ def desimal_ke_basis(desimal, basis):
         sisa_list.append(digit_sisa)
         n = bagi
 
-    sisa_list.reverse()  # hasil dibaca dari bawah ke atas
+    sisa_list.reverse()  # dibalik karena dibaca dari bawah
     hasil_str = ''.join(sisa_list)
     return hasil_str, langkah
 
 
 def basis_ke_desimal(nilai_str, basis):
-    # algoritma perpangkatan: setiap digit × basis^posisi, lalu dijumlahkan
+    # tiap digit dikali basis pangkat posisinya, trus dijumlahin
     digit_map = '0123456789ABCDEF'
     panjang = len(nilai_str)
     hasil = 0
@@ -77,11 +79,11 @@ def basis_ke_desimal(nilai_str, basis):
 
 
 def konversi_antar_basis(nilai_str, dari_basis, ke_basis):
-    # strategi: konversi ke desimal dulu, lalu dari desimal ke tujuan
+    # ke desimal dulu baru dikonversi ke basis tujuan
     nama_basis = {2: 'Biner', 8: 'Oktal', 10: 'Desimal', 16: 'Heksadesimal'}
     semua_langkah = []
 
-    # langkah 1: ke desimal
+    # step 1: ubah ke desimal
     if dari_basis == 10:
         desimal = int(nilai_str)
         semua_langkah.append(f"Nilai desimal: {desimal}")
@@ -92,7 +94,7 @@ def konversi_antar_basis(nilai_str, dari_basis, ke_basis):
         semua_langkah.append(f"       = {detail_str}")
         semua_langkah.append(f"       = {desimal}")
 
-    # langkah 2: dari desimal ke tujuan
+    # step 2: desimal ke basis tujuan
     if ke_basis == 10:
         hasil = str(desimal)
         semua_langkah.append(f"\nHasil: {desimal}")
@@ -103,7 +105,7 @@ def konversi_antar_basis(nilai_str, dari_basis, ke_basis):
             semua_langkah.append(f"  {lg}")
         semua_langkah.append(f"\nHasil: {hasil}")
 
-    # verifikasi
+    # cek ulang bener ga hasilnya
     if ke_basis != 10:
         verif_desimal, _, _ = basis_ke_desimal(hasil, ke_basis)
     else:
@@ -113,10 +115,10 @@ def konversi_antar_basis(nilai_str, dari_basis, ke_basis):
     return hasil, semua_langkah
 
 
-# === OPERASI ARITMATIKA NON-DESIMAL ===
+# operasi aritmatika buat bilangan non-desimal
 
 def operasi_non_desimal(val1_str, val2_str, basis, operasi):
-    # konversi ke desimal, hitung, lalu konversi balik
+    # logikanya: ubah ke desimal, hitung, balikin lagi ke basis asal
     des1, _, _ = basis_ke_desimal(val1_str.upper(), basis)
     des2, _, _ = basis_ke_desimal(val2_str.upper(), basis)
 
@@ -131,7 +133,7 @@ def operasi_non_desimal(val1_str, val2_str, basis, operasi):
 
     hasil_str, _ = desimal_ke_basis(hasil_des, basis)
 
-    # tampilan column-wise (seperti hitung manual di kertas)
+    # ditampilin kaya ngitung di kertas biar gampang dibaca
     lebar = max(len(val1_str), len(val2_str), len(hasil_str)) + 2
     langkah = []
     langkah.append(f"  {val1_str.upper():>{lebar}}")
@@ -143,7 +145,7 @@ def operasi_non_desimal(val1_str, val2_str, basis, operasi):
     return hasil_str, langkah
 
 
-# === SUBMENU ===
+# menu-menu pilihan
 
 def menu_konversi_basis(riwayat):
     basis_map = {'1': 10, '2': 2, '3': 8, '4': 16}
@@ -246,7 +248,7 @@ def menu_operasi_non_desimal(riwayat):
         print(f"\n[ERROR] {e}")
 
 
-# === MENU UTAMA KALKULATOR BILANGAN ===
+# menu utama kalkulator bilangan
 
 def kalkulator_bilangan(riwayat):
     while True:

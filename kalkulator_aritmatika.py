@@ -1,3 +1,5 @@
+
+
 import math
 import re
 from datetime import datetime
@@ -8,7 +10,7 @@ def tekan_enter():
 
 
 def tambah_riwayat(riwayat, kategori, operasi, detail):
-    # simpan maksimal 10 entri terakhir
+    # masukin ke riwayat, kalo udh lebih dari 10 yg lama dihapus
     entri = {
         'waktu': datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         'kategori': kategori,
@@ -20,7 +22,7 @@ def tambah_riwayat(riwayat, kategori, operasi, detail):
         riwayat.pop(0)
 
 
-# === OPERASI DASAR ===
+# fungsi-fungsi operasi dasar
 
 def penjumlahan(a, b):
     return a + b
@@ -32,7 +34,7 @@ def perkalian(a, b):
     return a * b
 
 def pembagian(a, b):
-    if b == 0:
+    if b == 0:  # gabisa bagi 0
         raise ValueError("Pembagian dengan nol tidak diperbolehkan!")
     return a / b
 
@@ -40,20 +42,21 @@ def pangkat(a, b):
     return a ** b
 
 def modulo(a, b):
-    if b == 0:
+    if b == 0:  # sama kaya pembagian, gabisa 0
         raise ValueError("Modulo dengan nol tidak diperbolehkan!")
     return a % b
 
 def akar_kuadrat(a):
-    if a < 0:
+    if a < 0:  # bilangan negatif ga ada akar kuadratnya
         raise ValueError("Akar kuadrat bilangan negatif tidak terdefinisi!")
     return math.sqrt(a)
 
 
-# === OPERASI ILMIAH (input sudut dalam derajat) ===
+# operasi ilmiah (trigonometri, log, dll)
+# inputnya pake derajat ya bukan radian
 
 def hitung_sin(sudut):
-    return math.sin(math.radians(sudut))
+    return math.sin(math.radians(sudut))  # konversi ke radian dulu
 
 def hitung_cos(sudut):
     return math.cos(math.radians(sudut))
@@ -62,7 +65,7 @@ def hitung_tan(sudut):
     return math.tan(math.radians(sudut))
 
 def hitung_log(nilai):
-    if nilai <= 0:
+    if nilai <= 0:  # log 0 atau negatif itu undefined
         raise ValueError("Logaritma hanya untuk bilangan positif!")
     return math.log10(nilai)
 
@@ -72,10 +75,10 @@ def hitung_ln(nilai):
     return math.log(nilai)
 
 
-# === PARSER EKSPRESI BERANTAI ===
+# bagian parser ekspresi (biar bisa input kayak "5 + 3 * 2")
 
 def tokenisasi(ekspresi):
-    # pecah ekspresi jadi list angka dan operator
+    # pecah string jadi bagian2 (angka sama operator)
     pola = r'(\d+\.?\d*|[+\-*/^%])'
     token_mentah = re.findall(pola, ekspresi.replace(' ', ''))
     tokens = []
@@ -88,12 +91,12 @@ def tokenisasi(ekspresi):
 
 
 def evaluasi_ekspresi(ekspresi):
-    # evaluasi dengan precedence: * / ^ % duluan, baru + -
+    # hitung hasilnya, perkalian/pembagian diduluin baru tambah/kurang
     tokens = tokenisasi(ekspresi)
     if not tokens:
         raise ValueError("Ekspresi kosong!")
 
-    # fase 1: hitung operator prioritas tinggi (* / ^ %)
+    # kerjain yg prioritas tinggi dulu (* / ^ %)
     langkah_antara = list(tokens)
     i = 0
     while i < len(langkah_antara):
@@ -113,7 +116,7 @@ def evaluasi_ekspresi(ekspresi):
         else:
             i += 1
 
-    # fase 2: hitung operator prioritas rendah (+ -)
+    # sisanya + dan -
     i = 0
     while i < len(langkah_antara):
         if isinstance(langkah_antara[i], str) and langkah_antara[i] in ('+', '-'):
@@ -134,7 +137,7 @@ def evaluasi_ekspresi(ekspresi):
     return hasil_akhir, langkah_str
 
 
-# === SUBMENU ===
+# menu-menu pilihan
 
 def menu_operasi_dasar(riwayat):
     print("\n--- Operasi Dasar ---")
@@ -252,7 +255,7 @@ def menu_ekspresi_berantai(riwayat):
         print(f"\n[ERROR] Ekspresi tidak valid! {e}")
 
 
-# === MENU UTAMA KALKULATOR ARITMATIKA ===
+# menu utama aritmatika
 
 def kalkulator_aritmatika(riwayat):
     while True:

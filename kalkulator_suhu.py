@@ -1,3 +1,5 @@
+
+
 from datetime import datetime
 
 
@@ -17,29 +19,29 @@ def tambah_riwayat(riwayat, kategori, operasi, detail):
         riwayat.pop(0)
 
 
-# === RUMUS KONVERSI SUHU ===
+# rumus-rumus konversi suhu
 
 def celsius_ke_fahrenheit(c):
-    return (c * 9 / 5) + 32    # rumus: (C × 9/5) + 32
+    return (c * 9 / 5) + 32  # (C × 9/5) + 32
 
 def celsius_ke_kelvin(c):
-    return c + 273.15           # rumus: C + 273.15
+    return c + 273.15  # tinggal tambahin 273.15
 
 def celsius_ke_reaumur(c):
-    return c * 4 / 5            # rumus: C × 4/5
+    return c * 4 / 5  # C × 4/5
 
 def fahrenheit_ke_celsius(f):
-    return (f - 32) * 5 / 9    # rumus: (F - 32) × 5/9
+    return (f - 32) * 5 / 9  # kurangin 32 dulu
 
 def kelvin_ke_celsius(k):
-    return k - 273.15           # rumus: K - 273.15
+    return k - 273.15
 
 def reaumur_ke_celsius(r):
-    return r * 5 / 4            # rumus: R × 5/4
+    return r * 5 / 4
 
 
 def konversi_suhu(nilai, dari, ke):
-    # strategi: konversi ke Celsius dulu, lalu ke skala tujuan
+    # konversi ke celsius dulu baru ke satuan tujuan
     if dari == ke:
         return nilai
 
@@ -67,7 +69,7 @@ def konversi_suhu(nilai, dari, ke):
 
 
 def klasifikasi_suhu(celsius):
-    # klasifikasi berdasarkan rentang suhu Celsius
+    # buat nentuin kategori suhunya apa
     if celsius <= 0:
         return "Beku"
     elif celsius <= 15:
@@ -85,7 +87,7 @@ def simbol_suhu(skala):
     return simbol.get(skala, '')
 
 
-# === SUBMENU ===
+# menu-menu
 
 def menu_konversi_suhu(riwayat):
     skala_list = {'1': 'C', '2': 'F', '3': 'K', '4': 'R'}
@@ -111,7 +113,7 @@ def menu_konversi_suhu(riwayat):
         nilai = float(input(f"Nilai ({nama_skala[dari]}): "))
         hasil = konversi_suhu(nilai, dari, ke)
 
-        # hitung celsius untuk klasifikasi
+        # perlu celsius buat nentuin klasifikasinya
         celsius = nilai if dari == 'C' else konversi_suhu(nilai, dari, 'C')
         klas = klasifikasi_suhu(celsius)
 
@@ -164,7 +166,7 @@ def menu_klasifikasi_suhu(riwayat):
         print("\n[ERROR] Input harus berupa angka!")
 
 
-# === MENU UTAMA KALKULATOR SUHU ===
+# menu utama kalkulator suhu
 
 def kalkulator_suhu(riwayat):
     while True:

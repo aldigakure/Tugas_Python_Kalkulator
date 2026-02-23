@@ -1,3 +1,5 @@
+
+
 from datetime import datetime
 
 
@@ -17,10 +19,10 @@ def tambah_riwayat(riwayat, kategori, operasi, detail):
         riwayat.pop(0)
 
 
-# === KONVERSI IP ===
+# konversi ip address
 
 def ip_ke_biner(ip_str):
-    # konversi setiap oktet ke 8-bit biner secara manual
+    # ubah tiap oktet jadi biner 8 digit
     oktet_list = ip_str.split('.')
     biner_list = []
 
@@ -51,11 +53,11 @@ def biner_ke_ip(biner_str):
     return '.'.join(desimal_list)
 
 
-# === PERHITUNGAN SUBNET ===
+# hitung subnet
 
 def hitung_subnet(ip_str, prefix):
-    # buat subnet mask: prefix bit '1' diikuti sisa bit '0'
-    mask_biner = '1' * prefix + '0' * (32 - prefix)
+    # bikin subnet mask dari prefix
+    mask_biner = '1' * prefix + '0' * (32 - prefix)  # 1 sebanyak prefix, sisanya 0
     mask_oktet = [mask_biner[i:i+8] for i in range(0, 32, 8)]
     mask_str = '.'.join(mask_oktet)
     mask_desimal = biner_ke_ip(mask_str)
@@ -63,15 +65,15 @@ def hitung_subnet(ip_str, prefix):
     ip_oktet = [int(x) for x in ip_str.split('.')]
     mask_oktet_int = [int(x, 2) for x in mask_oktet]
 
-    # network address = IP AND subnet mask
+    # network address pake operasi AND
     network = [ip_oktet[i] & mask_oktet_int[i] for i in range(4)]
     network_str = '.'.join(str(x) for x in network)
 
-    # broadcast address = network OR (NOT subnet mask)
+    # broadcast = network OR kebalikan mask
     broadcast = [network[i] | (255 - mask_oktet_int[i]) for i in range(4)]
     broadcast_str = '.'.join(str(x) for x in broadcast)
 
-    # jumlah host = 2^(32-prefix) - 2 (dikurangi network & broadcast)
+    # total host yg bisa dipake (dikurangi network sm broadcast)
     jumlah_host = max((2 ** (32 - prefix)) - 2, 0)
 
     return {
@@ -89,7 +91,7 @@ def hitung_subnet(ip_str, prefix):
 
 
 def validasi_ip(ip_str):
-    # IP harus 4 oktet, masing-masing 0-255
+    # cek formatnya bener ga (4 bagian, isi 0-255)
     bagian = ip_str.split('.')
     if len(bagian) != 4:
         return False
@@ -103,7 +105,7 @@ def validasi_ip(ip_str):
     return True
 
 
-# === MENU UTAMA KALKULATOR IP ===
+# menu utama kalkulator ip
 
 def kalkulator_ip(riwayat):
     while True:
